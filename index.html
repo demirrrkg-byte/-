@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ky">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Боркош & Канымай — Үйлөнүү тою</title>
+
+  <meta
+    name="description"
+    content="Боркош менен Канымайдын үйлөнүү үлпөт тоюна чакыруу."
+  >
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --burgundy: #651c2c;
+      --burgundy-dark: #3c111d;
+      --green: #26382b;
+      --cream: #f7f0e5;
+      --gold: #c6a77b;
+      --text: #4a3030;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 18px;
+    }
+
+    body.locked {
+      overflow: hidden;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    /* БАШКЫ ЭКРАН */
+
+    .intro {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        linear-gradient(
+          rgba(19, 25, 19, 0.78),
+          rgba(19, 25, 19, 0.88)
+        ),
+        url("IMG_7014.jpeg") center / cover;
+      transition:
+        opacity 1s ease,
+        visibility 1s ease;
+    }
+
+    .intro.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope {
+      position: relative;
+      width: min(100%, 390px);
+      text-align: center;
+    }
+
+    .envelope-title {
+      color: var(--cream);
+      font-size: 14px;
+      letter-spacing: 5px;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+    }
+
+    .envelope-card {
+      position: relative;
+      height: 430px;
+      overflow: hidden;
+      background:
+        linear-gradient(
+          145deg,
+          #792438,
+          #4a1422
+        );
+      border: 1px solid var(--gold);
+      box-shadow: 0 20px 60px #0008;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .envelope-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid #c6a77b88;
+      pointer-events: none;
+    }
+
+    .envelope-card::after {
+      content: "❦";
+      position: absolute;
+      top: 22px;
+      color: var(--gold);
+      font-size: 30px;
+    }
+
+    .envelope-names {
+      color: var(--cream);
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: clamp(36px, 9vw, 48px);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .envelope-date {
+      color: var(--gold);
+      letter-spacing: 4px;
+      margin-top: 20px;
+    }
+
+    .wax-seal {
+      width: 76px;
+      height: 76px;
+      margin-top: 35px;
+      border-radius: 50%;
+      border: 2px solid #d8bc8e;
+      background: #8a3447;
+      color: #f4dcb5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Playfair Display", serif;
+      font-size: 28px;
+      box-shadow: 0 5px 15px #0004;
+    }
+
+    .open-hint {
+      color: #f1e5d5;
+      margin-top: 25px;
+      font-size: 17px;
+      animation: pulse 2s infinite;
+    }
+
+    .open-button {
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--cream);
+      padding: 12px 30px;
+      margin-top: 18px;
+      letter-spacing: 2px;
+      transition: background 0.3s;
+    }
+
+    .open-button:hover {
+      background: #ffffff15;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 0.65;
+      }
+      50% {
+        opacity: 1;
+      }
+    }
+
+    /* НЕГИЗГИ САЙТ */
+
+    .site {
+      display: none;
+      overflow: hidden;
+    }
+
+    .site.visible {
+      display: block;
+      animation: appear 1.2s ease;
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 50px 20px;
+      position: relative;
+      color: var(--cream);
+      background:
+        linear-gradient(
+          rgba(24, 34, 25, 0.45),
+          rgba(24, 34, 25, 0.80)
+        ),
+        url("IMG_7014.jpeg") center / cover;
+    }
+
+    .hero-content {
+      width: min(100%, 550px);
+      padding: 30px 15px;
+    }
+
+    .hero-label {
+      color: #e7d2af;
+      font-size: 14px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(44px, 11vw, 75px);
+      line-height: 1.15;
+      margin: 30px 0 20px;
+    }
+
+    .hero-date {
+      color: #e7d2af;
+      font-size: 22px;
+      letter-spacing: 3px;
+    }
+
+    .hero-divider {
+      color: var(--gold);
+      font-size: 28px;
+      margin: 30px 0;
+    }
+
+    .scroll-hint {
+      margin-top: 60px;
+      color: #f1e5d5;
+      font-size: 15px;
+      letter-spacing: 2px;
+    }
+
+    /* ЧАКЫРУУ КАТЫ */
+
+    .invitation {
+      padding: 80px 20px;
+      background: var(--cream);
+      text-align: center;
+    }
+
+    .invitation-inner {
+      max-width: 650px;
+      margin: auto;
+      padding: 40px 25px;
+      border: 1px solid var(--gold);
+      position: relative;
+    }
+
+    .invitation-inner::before {
+      content: "❦";
+      color: var(--gold);
+      font-size: 35px;
+      display: block;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-weight: 400;
+      font-size: clamp(28px, 7vw, 42px);
+      color: var(--burgundy);
+      margin: 0 0 30px;
+    }
+
+    .invitation-text {
+      font-size: 22px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .couple-names {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: clamp(35px, 8vw, 52px);
+      color: var(--burgundy);
+      margin: 35px 0;
+    }
+
+    .invitation-ending {
+      font-size: 24px;
+      color: var(--burgundy);
+      margin-top: 35px;
+    }
+
+    /* СҮРӨТТӨР */
+
+    .photo-section {
+      padding: 60px 20px;
+      background: var(--green);
+    }
+
+    .photo-grid {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid #c6a77b88;
+    }
+
+    /* ТОЙДУН МААЛЫМАТЫ */
+
+    .details {
+      padding: 80px 20px;
+      text-align: center;
+      background: var(--cream);
+    }
+
+    .details-card {
+      max-width: 600px;
+      margin: auto;
+      padding: 40px 25px;
+      border: 1px solid var(--gold);
+      background: #fffaf2;
+    }
+
+    .detail-item {
+      margin: 30px 0;
+    }
+
+    .detail-label {
+      color: #94774f;
+      font-size: 15px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .detail-value {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(23px, 6vw, 32px);
+      color: var(--burgundy);
+      margin-top: 10px;
+    }
+
+    .calendar-button {
+      display: inline-block;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      padding: 14px 28px;
+      margin-top: 20px;
+      text-decoration: none;
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+
+    .calendar-button:hover {
+      background: var(--burgundy-dark);
+    }
+
+    /* АРТКА САНОО */
+
+    .countdown-section {
+      background: var(--burgundy);
+      color: var(--cream);
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .countdown-section .section-title {
+      color: var(--cream);
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 35px;
+    }
+
+    .countdown-item {
+      min-width: 65px;
+    }
+
+    .countdown-number {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(30px, 8vw, 45px);
+      color: var(--gold);
+    }
+
+    .countdown-label {
+      font-size: 14px;
+      margin-top: 5px;
+      letter-spacing: 1px;
+    }
+
+    /* САЙТТЫН АЯГЫ */
+
+    .footer {
+      padding: 70px 20px;
+      text-align: center;
+      background: var(--green);
+      color: var(--cream);
+    }
+
+    .footer-names {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-size: 38px;
+      color: var(--gold);
+      margin: 20px 0;
+    }
+
+    .footer-text {
+      font-size: 20px;
+    }
+
+    .music-button {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 50;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+      font-size: 22px;
+      box-shadow: 0 4px 15px #0003;
+    }
+
+    .music-button.playing {
+      animation: rotate 5s linear infinite;
+    }
+
+    @keyframes rotate {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .envelope-card {
+        height: 400px;
+      }
+
+      .invitation {
+        padding: 55px 15px;
+      }
+
+      .invitation-inner {
+        padding: 35px 20px;
+      }
+
+      .invitation-text {
+        font-size: 20px;
+      }
+
+      .photo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-grid img {
+        min-height: auto;
+      }
+
+      .details-card {
+        padding: 35px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="locked">
+
+  <!-- КОНВЕРТ -->
+
+  <section class="intro" id="intro">
+
+    <div class="envelope">
+
+      <div class="envelope-title">
+        Сизге өзгөчө чакыруу келди
+      </div>
+
+      <div class="envelope-card">
+
+        <p class="envelope-names">
+          Боркош<br>
+          &<br>
+          Канымай
+        </p>
+
+        <div class="envelope-date">
+          15 · 12 · 2026
+        </div>
+
+        <div class="wax-seal">
+          B & K
+        </div>
+
+      </div>
+
+      <div class="open-hint">
+        Конвертти ачуу үчүн басыңыз
+      </div>
+
+      <button class="open-button" id="openButton">
+        ЧАКЫРУУ КАТЫН АЧУУ
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- МУЗЫКА -->
+
+  <audio id="weddingMusic" loop preload="none">
+    <source src="jax-0214-zgch-kn.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- НЕГИЗГИ САЙТ -->
+
+  <main class="site" id="site">
+
+    <!-- БАШКЫ БЕТ -->
+
+    <section class="hero">
+
+      <div class="hero-content">
+
+        <div class="hero-label">
+          Үйлөнүү үлпөт тоюна чакыруу
+        </div>
+
+        <h1>
+          Боркош<br>
+          &<br>
+          Канымай
+        </h1>
+
+        <div class="hero-divider">❦</div>
+
+        <div class="hero-date">
+          15 · 12 · 2026
+        </div>
+
+        <div class="scroll-hint">
+          ТӨМӨН КАРАЙ ЖЫЛДЫРЫҢЫЗ
+          <br>
+          ↓
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ЧАКЫРУУ ТЕКСТИ -->
+
+    <section class="invitation">
+
+      <div class="invitation-inner">
+
+        <h2 class="section-title">
+          Урматтуу коноктор!
+        </h2>
+
+        <p class="invitation-text">
+          Сиздерди бүгүнкү эки жаштын үйлөнүү
+          үлпөт тоюна чын жүрөктөн чакырабыз!
+          <br><br>
+          Кубанычыбызды тең бөлүшүп, ак
+          тилектериңиздер менен бизди колдоп
+          кетиңиздер!
+        </p>
+
+        <div class="couple-names">
+          Боркош & Канымай
+        </div>
+
+        <div class="invitation-ending">
+          Сиздерди күтөбүз! ❤️
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- СҮРӨТТӨР -->
+
+    <section class="photo-section">
+
+      <div class="photo-grid">
+
+        <img
+          src="IMG_7008.jpeg"
+          alt="Боркош менен Канымайдын колдору"
+          loading="lazy"
+        >
+
+        <img
+          src="IMG_7014.jpeg"
+          alt="Боркош менен Канымайдын үйлөнүү тоюнун сүрөтү"
+          loading="lazy"
+        >
+
+      </div>
+
+    </section>
+
+    <!-- ТОЙДУН МААЛЫМАТЫ -->
+
+    <section class="details">
+
+      <div class="details-card">
+
+        <h2 class="section-title">
+          Тойдун маалыматы
+        </h2>
+
+        <div class="detail-item">
+
+          <div class="detail-label">
+            Датасы
+          </div>
+
+          <div class="detail-value">
+            15-декабрь 2026-жыл
+          </div>
+
+        </div>
+
+        <div class="detail-item">
+
+          <div class="detail-label">
+            Башталышы
+          </div>
+
+          <div class="detail-value">
+            Саат 17:00
+          </div>
+
+        </div>
+
+        <div class="detail-item">
+
+          <div class="detail-label">
+            Өткөрүлүүчү жай
+          </div>
+
+          <div class="detail-value">
+            Тойкана «Раъно»
+          </div>
+
+        </div>
+
+        <button class="calendar-button" id="calendarButton">
+          Календарга кошуу
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- АРТКА САНОО -->
+
+    <section class="countdown-section">
+
+      <h2 class="section-title">
+        Тойго чейин
+      </h2>
+
+      <div class="countdown">
+
+        <div class="countdown-item">
+          <div class="countdown-number" id="days">000</div>
+          <div class="countdown-label">КҮН</div>
+        </div>
+
+        <div class="countdown-item">
+          <div class="countdown-number" id="hours">00</div>
+          <div class="countdown-label">СААТ</div>
+        </div>
+
+        <div class="countdown-item">
+          <div class="countdown-number" id="minutes">00</div>
+          <div class="countdown-label">МҮНӨТ</div>
+        </div>
+
+        <div class="countdown-item">
+          <div class="countdown-number" id="seconds">00</div>
+          <div class="countdown-label">СЕКУНД</div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ТОЙ ЭЭЛЕРИ -->
+
+    <footer class="footer">
+
+      <div class="footer-text">
+        Той ээлери
+      </div>
+
+      <div class="footer-names">
+        Бахтияр & Сайда
+      </div>
+
+      <div class="footer-text">
+        Сиздерди күтөбүз! ❤️
+      </div>
+
+    </footer>
+
+  </main>
+
+  <!-- МУЗЫКАНЫ БАШКАРУУ -->
+
+  <button
+    class="music-button"
+    id="musicButton"
+    aria-label="Музыканы күйгүзүү же токтотуу"
+    style="display: none;"
+  >
+    ♫
+  </button>
+
+  <script>
+    const intro = document.getElementById("intro");
+    const site = document.getElementById("site");
+    const openButton = document.getElementById("openButton");
+
+    const music = document.getElementById("weddingMusic");
+    const musicButton = document.getElementById("musicButton");
+
+    let musicStarted = false;
+
+    // КОНВЕРТТИ АЧУУ
+
+    openButton.addEventListener("click", async () => {
+
+      intro.classList.add("hidden");
+
+      document.body.classList.remove("locked");
+
+      site.classList.add("visible");
+
+      musicButton.style.display = "block";
+
+      // Музыка конверт ачылганда башталат
+
+      try {
+        await music.play();
+        musicStarted = true;
+        musicButton.classList.add("playing");
+      } catch (error) {
+        musicStarted = false;
+      }
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    });
+
+    // МУЗЫКАНЫ КҮЙГҮЗҮҮ ЖАНА ТОКТОТУУ
+
+    musicButton.addEventListener("click", async () => {
+
+      if (musicStarted) {
+
+        music.pause();
+
+        musicStarted = false;
+
+        musicButton.classList.remove("playing");
+
+      } else {
+
+        try {
+
+          await music.play();
+
+          musicStarted = true;
+
+          musicButton.classList.add("playing");
+
+        } catch (error) {
+
+          alert("Музыка ойнотулган жок. Кайра басып көрүңүз.");
+
+        }
+
+      }
+
+    });
+
+    // АРТКА САНОО
+
+    const weddingDate = new Date(
+      "2026-12-15T17:00:00+06:00"
+    ).getTime();
+
+    function updateCountdown() {
+
+      const now = Date.now();
+
+      const difference = weddingDate - now;
+
+      if (difference <= 0) {
+
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+
+        return;
+
+      }
+
+      const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+      );
+
+      const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+      );
+
+      const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+      );
+
+      const seconds = Math.floor(
+        (difference / 1000) % 60
+      );
+
+      document.getElementById("days").textContent =
+        String(days).padStart(3, "0");
+
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+
+    }
+
+    updateCountdown();
+
+    setInterval(updateCountdown, 1000);
+
+    // КАЛЕНДАРГА КОШУУ
+
+    document.getElementById("calendarButton")
+      .addEventListener("click", () => {
+
+        const event = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Borkosh and Kanымay//Wedding//KY",
+          "CALSCALE:GREGORIAN",
+          "BEGIN:VEVENT",
+          "DTSTART:20261215T110000Z",
+          "DTEND:20261215T150000Z",
+          "SUMMARY:Боркош & Канымай — Үйлөнүү тою",
+          "LOCATION:Тойкана Раъно",
+          "DESCRIPTION:Сиздерди күтөбүз!",
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob(
+          [event],
+          { type: "text/calendar;charset=utf-8" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "Borkosh-Kanymay-Wedding.ics";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        URL.revokeObjectURL(url);
+
+      });
+  </script>
+
+</body>
+</html>
